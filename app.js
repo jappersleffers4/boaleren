@@ -31,7 +31,7 @@ const icons={home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',book:'M12 5v16M3 3h5l4 2 4-2h
 const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[n]||icons.book}"/></svg>`;
 document.querySelectorAll('[data-icon]').forEach(a=>a.insertAdjacentHTML('afterbegin',icon(a.dataset.icon)));
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function load(){if(location.protocol==='file:'){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='./questions-fallback.js?v=0dc457ee9a5023b0';s.onload=ok;s.onerror=no;document.head.append(s)});return window.BOA_QUESTIONS}const r=await fetch('./questions.json?v=0dc457ee9a5023b0');if(!r.ok)throw Error('Vragenbank niet beschikbaar');return r.json()}
+async function load(){if(location.protocol==='file:'){await new Promise((ok,no)=>{const s=document.createElement('script');s.src='./questions-fallback.js?v=bd794ef87c1717bd';s.onload=ok;s.onerror=no;document.head.append(s)});return window.BOA_QUESTIONS}const r=await fetch('./questions.json?v=bd794ef87c1717bd');if(!r.ok)throw Error('Vragenbank niet beschikbaar');return r.json()}
 const Q=await load(),byId=new Map(Q.map(q=>[q.id,q]));
 // Opslag: elke lees-, verwerkings- of schrijffout blijft binnen deze laag. De toets werkt dan verder in het geheugen.
 const BACKUP_KEY=KEY+'-reservekopie';
