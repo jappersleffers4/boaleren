@@ -1,4 +1,4 @@
-const CACHE='boa-trainer-bd794ef87c1717bd',BASE=new URL('./',self.location.href).href;
+const CACHE='boa-trainer-b1207a37e5a2c4a7',BASE=new URL('./',self.location.href).href;
 const FILES=["./", "./index.html", "./style.css", "./core.js", "./app.js", "./questions-fallback.js", "./icon.svg", "./icon-192.png", "./icon-512.png", "./manifest.webmanifest", "./logo.webp", "./questions.json"];
 // Vooraf cachen buiten de HTTP-cache om (GitHub Pages: max-age=600); anders bewaart een nieuwe worker bestanden van een oudere upload onder zijn nieuwe cachenaam.
 const fresh=async file=>{const response=await fetch(new Request(file,{cache:'reload'}));if(!response.ok)throw Error('Precache mislukt: '+file);return response.redirected?new Response(await response.blob(),{status:response.status,statusText:response.statusText,headers:response.headers}):response};
